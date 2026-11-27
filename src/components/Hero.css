@@ -1,0 +1,238 @@
+.hero-section {
+  padding: 3.5rem 0 5rem 0;
+  position: relative;
+  background: radial-gradient(circle at 10% 20%, rgba(232, 106, 51, 0.06) 0%, transparent 40%),
+              radial-gradient(circle at 90% 80%, rgba(27, 59, 43, 0.05) 0%, transparent 40%);
+  overflow: hidden;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1.1rem;
+  background-color: var(--primary-green);
+  color: var(--text-white);
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 14px rgba(27, 59, 43, 0.15);
+}
+
+.badge-icon {
+  color: var(--accent-golden);
+}
+
+.hero-title {
+  font-size: 3.4rem;
+  font-weight: 800;
+  color: var(--primary-green-dark);
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin-bottom: 1.25rem;
+}
+
+.highlight-text {
+  color: var(--accent-orange);
+  position: relative;
+  display: inline-block;
+}
+
+.hero-subheading {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 2.25rem;
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.btn-hero {
+  padding: 1rem 2.2rem;
+  font-size: 1.05rem;
+}
+
+.hero-features {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.feature-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.feature-icon-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--accent-orange-light);
+  color: var(--accent-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-icon-wrapper.star-bg {
+  background-color: var(--accent-golden-light);
+}
+
+.feature-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-info strong {
+  font-size: 0.95rem;
+  color: var(--primary-green-dark);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.feature-info span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Hero Visual */
+.hero-visual {
+  position: relative;
+}
+
+.hero-image-frame {
+  position: relative;
+  border-radius: 32px;
+  padding: 12px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+  transform: rotate(1deg);
+  transition: var(--transition);
+}
+
+.hero-image-frame:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.hero-main-img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+/* Floating Cards */
+.floating-card {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  padding: 0.85rem 1.25rem;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  z-index: 10;
+  animation: float 5s ease-in-out infinite alternate;
+}
+
+.floating-card.top-left {
+  top: -15px;
+  left: -20px;
+}
+
+.floating-card.bottom-right {
+  bottom: -20px;
+  right: -15px;
+  animation-delay: 2s;
+}
+
+.badge-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+  text-transform: uppercase;
+  display: block;
+}
+
+.badge-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--primary-green-dark);
+}
+
+.rating-row {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+.rating-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-green-dark);
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 768px) {
+  .floating-card {
+    animation-duration: 7s;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .hero-content {
+    text-align: center;
+  }
+  .hero-subheading {
+    margin: 0 auto 2rem auto;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+  .hero-features {
+    justify-content: center;
+  }
+  .hero-title {
+    font-size: 2.6rem;
+  }
+  .floating-card.top-left {
+    top: -10px;
+    left: 10px;
+  }
+  .floating-card.bottom-right {
+    bottom: -10px;
+    right: 10px;
+  }
+}

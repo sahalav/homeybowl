@@ -1,0 +1,374 @@
+.customer-management-page {
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  background: #f7f8f6;
+  color: #23332a;
+}
+
+.customer-management-shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.customer-management-topbar,
+.customer-staff-menu,
+.customer-list-heading,
+.customer-detail-heading,
+.customer-order-card header,
+.customer-order-card footer,
+.customer-pagination,
+.customer-pagination > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.customer-management-topbar {
+  min-height: 56px;
+  margin-bottom: 3.25rem;
+}
+
+.customer-brand {
+  color: #173c2a;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.customer-brand span {
+  margin-left: .4rem;
+  color: #78877d;
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.customer-staff-menu {
+  color: #66746b;
+  font-size: .88rem;
+}
+
+.customer-admin-nav a {
+  color: #315a40;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.customer-staff-menu button,
+.customer-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem .8rem;
+  border: 1px solid #dfe5df;
+  border-radius: 8px;
+  color: #315a40;
+  font-weight: 700;
+}
+
+.customer-list-heading,
+.customer-detail-heading {
+  margin-bottom: 1.75rem;
+}
+
+.customer-eyebrow {
+  color: #d66b37;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.customer-list-heading h1,
+.customer-detail-heading h1,
+.customer-sign-in h1 {
+  margin: .35rem 0;
+  color: #173c2a;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+}
+
+.customer-list-heading p,
+.customer-detail-heading p,
+.customer-sign-in > p {
+  color: #68766d;
+}
+
+.customer-count-card,
+.customer-summary {
+  display: grid;
+  justify-items: start;
+  gap: .25rem;
+  min-width: 150px;
+  padding: 1rem 1.2rem;
+  border: 1px solid #e5e9e3;
+  border-radius: 14px;
+  background: white;
+  color: #53645a;
+}
+
+.customer-count-card strong,
+.customer-summary strong {
+  color: #173c2a;
+  font-size: 1.2rem;
+}
+
+.customer-search {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  max-width: 540px;
+  margin: 1.5rem 0;
+  padding: .8rem 1rem;
+  border: 1px solid #dfe5df;
+  border-radius: 10px;
+  background: white;
+  color: #78877d;
+}
+
+.customer-search input,
+.customer-sign-in input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #23332a;
+  font: inherit;
+}
+
+.customer-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e5e9e3;
+  border-radius: 14px;
+  background: white;
+}
+
+.customer-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.customer-table th,
+.customer-table td {
+  padding: .95rem 1rem;
+  border-bottom: 1px solid #eef0ed;
+  white-space: nowrap;
+}
+
+.customer-table th {
+  background: #fbfcfa;
+  color: #758178;
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.customer-table td {
+  color: #46564b;
+  font-size: .9rem;
+}
+
+.customer-table td strong {
+  color: #243a2d;
+}
+
+.customer-open-button,
+.customer-pagination button {
+  padding: .48rem .75rem;
+  border: 1px solid #dae4dc;
+  border-radius: 7px;
+  color: #245537;
+  font-weight: 700;
+}
+
+.customer-pagination {
+  padding: 1rem .15rem;
+  color: #748078;
+  font-size: .86rem;
+}
+
+.customer-pagination > div {
+  gap: .75rem;
+}
+
+.customer-pagination button:disabled,
+.customer-primary-button:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.customer-error {
+  margin: 1rem 0;
+  color: #a52e24;
+  font-weight: 600;
+}
+
+.customer-empty {
+  padding: 2rem !important;
+  color: #78877d !important;
+  text-align: center;
+}
+
+.customer-detail-view > h2 {
+  margin: 2rem 0 1rem;
+  font-size: 1.35rem;
+}
+
+.customer-back-button {
+  margin-bottom: 1.4rem;
+  background: white;
+}
+
+.customer-summary small {
+  color: #77847a;
+}
+
+.customer-order-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.customer-order-card {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid #e5e9e3;
+  border-radius: 14px;
+  background: white;
+}
+
+.customer-order-card header {
+  padding-bottom: .85rem;
+  border-bottom: 1px solid #eef0ed;
+}
+
+.customer-order-card header > div {
+  display: grid;
+  gap: .2rem;
+}
+
+.customer-order-card time,
+.customer-order-card footer > span {
+  color: #78877d;
+  font-size: .82rem;
+}
+
+.customer-order-status {
+  padding: .3rem .65rem;
+  border-radius: 999px;
+  background: #f1f5ed;
+  color: #456b37;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.customer-order-status.status-cancelled {
+  background: #fff0ed;
+  color: #ad4134;
+}
+
+.customer-order-card ul {
+  display: grid;
+  gap: .45rem;
+  padding: .9rem 0;
+  list-style: none;
+}
+
+.customer-order-card li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #55645a;
+  font-size: .9rem;
+}
+
+.customer-order-card footer {
+  padding-top: .75rem;
+  border-top: 1px solid #eef0ed;
+}
+
+.customer-sign-in {
+  width: min(460px, 100%);
+  margin: 8vh auto;
+  padding: 2.25rem;
+  border: 1px solid #e5e9e3;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 18px 55px rgba(27, 59, 43, .08);
+}
+
+.customer-sign-in form,
+.customer-sign-in label {
+  display: grid;
+  gap: .55rem;
+}
+
+.customer-sign-in form {
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+
+.customer-sign-in label {
+  color: #45554a;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.customer-sign-in input {
+  padding: .75rem .85rem;
+  border: 1px solid #dfe5df;
+  border-radius: 8px;
+}
+
+.customer-primary-button {
+  padding: .8rem 1rem;
+  border-radius: 8px;
+  background: #1b3b2b;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 680px) {
+  .customer-management-page {
+    padding: 1rem;
+  }
+
+  .customer-management-topbar {
+    margin-bottom: 2rem;
+  }
+
+  .customer-staff-menu {
+    align-items: flex-end;
+    flex-direction: column;
+    gap: .35rem;
+    font-size: .76rem;
+  }
+
+  .customer-admin-nav {
+    margin-left: auto;
+  }
+
+  .customer-list-heading,
+  .customer-detail-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .customer-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .customer-detail-heading p {
+    overflow-wrap: anywhere;
+  }
+}

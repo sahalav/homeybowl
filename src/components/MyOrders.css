@@ -1,0 +1,341 @@
+.my-orders-section {
+  padding: 5rem 0;
+  background: var(--bg-secondary);
+  scroll-margin-top: 105px;
+}
+
+.my-orders-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.my-orders-heading .section-title {
+  margin-top: 0.55rem;
+}
+
+.my-orders-heading .section-subtitle {
+  margin: 0;
+}
+
+.my-orders-refresh {
+  flex-shrink: 0;
+}
+
+.my-orders-message,
+.my-orders-empty {
+  padding: 1.5rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.my-orders-message.error {
+  color: #B3261E;
+}
+
+.my-orders-empty {
+  padding: 3rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.my-orders-empty svg {
+  margin: 0 auto 0.75rem;
+  color: var(--accent-orange);
+}
+
+.my-orders-empty h3 {
+  margin-bottom: 0.35rem;
+}
+
+.my-orders-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.my-order-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.my-order-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.my-order-label {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.my-order-header h3 {
+  margin: 0.15rem 0;
+  font-size: 1.15rem;
+}
+
+.my-order-header time {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.my-order-status {
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-full);
+  background: var(--accent-orange-light);
+  color: var(--accent-orange-hover);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.my-order-status.status-delivered {
+  background: #E8F4E8;
+  color: var(--veg-color);
+}
+
+.my-order-status.status-cancelled {
+  background: #FCE8E6;
+  color: #B3261E;
+}
+
+.my-order-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1rem 0;
+}
+
+.my-order-items {
+  flex: 1;
+}
+
+.my-order-items h4 {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.my-order-items ul {
+  list-style: none;
+}
+
+.my-order-items li,
+.my-order-totals p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.my-order-totals {
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.my-order-totals strong {
+  color: var(--primary-green-dark);
+}
+
+.my-order-final-total {
+  padding-top: 0.35rem;
+  border-top: 1px dashed var(--border-light);
+  font-weight: 800;
+}
+
+.my-order-final-total strong {
+  color: var(--accent-orange);
+}
+
+.order-progress {
+  display: flex;
+  list-style: none;
+  padding: 0.75rem 0 0;
+}
+
+.order-progress-step {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-light);
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+.order-progress-step:not(:last-child)::after {
+  position: absolute;
+  z-index: 0;
+  top: 13px;
+  left: calc(50% + 15px);
+  width: calc(100% - 30px);
+  height: 2px;
+  background: var(--border-light);
+  content: '';
+}
+
+.order-progress-step.complete:not(:last-child)::after {
+  background: var(--primary-green);
+}
+
+.order-progress-marker {
+  z-index: 1;
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 2px solid var(--border-light);
+  border-radius: 50%;
+  background: var(--bg-card);
+  font-weight: 800;
+}
+
+.order-progress-step.complete,
+.order-progress-step.current {
+  color: var(--primary-green);
+}
+
+.order-progress-step.complete .order-progress-marker,
+.order-progress-step.current .order-progress-marker {
+  border-color: var(--primary-green);
+}
+
+.order-progress-step.complete .order-progress-marker {
+  background: var(--primary-green);
+  color: var(--text-white);
+}
+
+.order-progress-step.current .order-progress-marker {
+  box-shadow: 0 0 0 4px rgba(27, 59, 43, 0.12);
+}
+
+.order-progress-cancelled {
+  padding-top: 1rem;
+  color: #B3261E;
+  font-weight: 700;
+}
+
+.order-review {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.order-review h4 {
+  margin-bottom: .65rem;
+}
+
+.order-review-form {
+  display: grid;
+  justify-items: start;
+  gap: .8rem;
+}
+
+.order-review-form fieldset {
+  padding: 0;
+  border: 0;
+}
+
+.order-review-form legend,
+.order-review-form label {
+  margin-bottom: .4rem;
+  color: var(--text-main);
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.order-review-stars {
+  display: flex;
+  gap: .35rem;
+}
+
+.order-review-stars button {
+  padding: .4rem .55rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.order-review-stars button[aria-pressed="true"] {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange-hover);
+}
+
+.order-review-form label {
+  display: grid;
+  width: min(100%, 560px);
+  gap: .4rem;
+}
+
+.order-review-form textarea {
+  min-height: 100px;
+  padding: .7rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font: inherit;
+  resize: vertical;
+}
+
+.order-review-submit:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.order-review-message {
+  margin-top: .5rem;
+  color: var(--text-muted);
+}
+
+.my-order-unavailable h3 {
+  margin-bottom: 0.3rem;
+}
+
+.my-order-unavailable p {
+  color: var(--text-muted);
+}
+
+@media (max-width: 650px) {
+  .my-orders-heading,
+  .my-order-details {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .my-orders-heading {
+    align-items: flex-start;
+  }
+
+  .my-order-totals {
+    min-width: 0;
+  }
+
+  .my-order-card {
+    padding: 1rem;
+  }
+
+  .order-progress-label {
+    font-size: 0.65rem;
+  }
+}

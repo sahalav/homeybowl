@@ -1,0 +1,268 @@
+.website-settings-page {
+  min-height: 100vh;
+  padding: 1.5rem;
+  background: #f5f7f4;
+  color: #23332a;
+}
+
+.website-settings-shell {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.website-settings-topbar,
+.website-settings-topbar nav,
+.website-settings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.website-settings-topbar {
+  min-height: 56px;
+  margin-bottom: 2.5rem;
+}
+
+.website-settings-topbar nav {
+  color: #66746b;
+  font-size: .86rem;
+}
+
+.website-settings-topbar a:not(.website-settings-brand) {
+  color: #28573b;
+  font-weight: 700;
+}
+
+.website-settings-brand {
+  color: #173c2a;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.website-settings-brand span {
+  margin-left: .4rem;
+  color: #78877d;
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.website-settings-topbar button,
+.website-settings-primary,
+.website-settings-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .65rem .95rem;
+  border: 1px solid #dfe5df;
+  border-radius: 8px;
+  background: white;
+  color: #315a40;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.website-settings-primary {
+  border-color: #235b39;
+  background: #235b39;
+  color: white;
+}
+
+.website-settings-primary:disabled,
+.website-settings-topbar button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.website-settings-eyebrow {
+  color: #d66b37;
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.website-settings-heading {
+  margin-bottom: 1.5rem;
+}
+
+.website-settings-heading h1,
+.website-settings-login h1 {
+  margin: .35rem 0;
+  color: #173c2a;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+}
+
+.website-settings-heading p,
+.website-settings-login > p {
+  color: #68766d;
+}
+
+.website-settings-heading > svg {
+  color: #347149;
+}
+
+.website-settings-panel,
+.website-settings-login {
+  padding: 1.3rem;
+  border: 1px solid #e5e9e3;
+  border-radius: 14px;
+  background: white;
+}
+
+.website-settings-panel h2 {
+  margin: 0 0 1rem;
+  color: #203b2b;
+  font-size: 1.15rem;
+}
+
+.website-settings-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.website-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.website-settings-grid label,
+.website-settings-login label {
+  display: grid;
+  align-content: start;
+  gap: .4rem;
+  color: #53645a;
+  font-size: .86rem;
+  font-weight: 700;
+}
+
+.website-settings-grid input,
+.website-settings-grid textarea,
+.website-settings-login input {
+  width: 100%;
+  min-height: 42px;
+  padding: .65rem .75rem;
+  border: 1px solid #dfe5df;
+  border-radius: 8px;
+  outline: 0;
+  background: white;
+  color: #23332a;
+  font: inherit;
+}
+
+.website-settings-grid textarea {
+  resize: vertical;
+}
+
+.website-settings-grid input:focus,
+.website-settings-grid textarea:focus,
+.website-settings-login input:focus {
+  border-color: #d66b37;
+}
+
+.website-settings-wide {
+  grid-column: 1 / -1;
+}
+
+.website-settings-logo input {
+  padding: .5rem;
+}
+
+.website-settings-remove-logo {
+  display: flex !important;
+  grid-template-columns: auto 1fr;
+  align-items: center !important;
+  justify-content: start;
+  gap: .55rem !important;
+}
+
+.website-settings-remove-logo input {
+  width: auto;
+  min-height: auto;
+}
+
+.website-settings-remove-note {
+  color: #9c3d31;
+  font-size: .82rem;
+}
+
+.website-settings-logo span,
+.website-settings-logo-preview > span {
+  color: #748078;
+  font-size: .78rem;
+  font-weight: 500;
+}
+
+.website-settings-logo-preview {
+  display: grid;
+  align-content: start;
+  gap: .5rem;
+  justify-items: start;
+}
+
+.website-settings-logo-preview img {
+  width: 96px;
+  height: 96px;
+  border: 1px solid #e5e9e3;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.website-settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.2rem;
+}
+
+.website-settings-error,
+.website-settings-notice {
+  margin-bottom: 1rem;
+  padding: .75rem 1rem;
+  border-radius: 8px;
+}
+
+.website-settings-error {
+  background: #fff0ed;
+  color: #9c3d31;
+}
+
+.website-settings-notice {
+  background: #edf5ed;
+  color: #2f6d3d;
+}
+
+.website-settings-login {
+  width: min(440px, 100%);
+  margin: 7vh auto;
+}
+
+.website-settings-login form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 760px) {
+  .website-settings-topbar,
+  .website-settings-topbar nav,
+  .website-settings-heading {
+    align-items: flex-start;
+  }
+
+  .website-settings-topbar,
+  .website-settings-topbar nav {
+    flex-wrap: wrap;
+  }
+
+  .website-settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .website-settings-wide {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,30 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.log
+.coverage
+htmlcov/
+
+# Django
+staticfiles/
+media/
+
+# React / Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Database backups
+*.dump
+*.sql
+*.backup

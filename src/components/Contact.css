@@ -1,0 +1,229 @@
+.contact-section {
+  padding: 5rem 0;
+  background-color: var(--bg-primary);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.contact-info-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  transition: var(--transition);
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent-orange);
+}
+
+.contact-icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background-color: var(--primary-green);
+  color: var(--text-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-card h3 {
+  font-size: 1.1rem;
+  color: var(--primary-green-dark);
+  margin-bottom: 0.3rem;
+}
+
+.contact-card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.info-sub {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--accent-orange);
+  margin-top: 0.3rem;
+  font-weight: 600;
+}
+
+/* WhatsApp Banner Card */
+.whatsapp-action-card {
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+  border: 1px solid #A5D6A7;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.wa-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.wa-header h4 {
+  font-size: 1.15rem;
+  color: #1B5E20;
+}
+
+.wa-header p {
+  font-size: 0.88rem;
+  color: #2E7D32;
+}
+
+.btn-wa {
+  background-color: #25D366;
+  color: var(--text-white);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+}
+
+.btn-wa:hover {
+  background-color: #1EBE5D;
+  box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+}
+
+/* Social Buttons */
+.contact-social-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-green-dark);
+  transition: var(--transition);
+}
+
+.social-btn.instagram:hover {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  color: var(--text-white);
+  border-color: transparent;
+}
+
+/* Map Card */
+.map-placeholder-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-md);
+}
+
+.map-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.map-header h3 {
+  font-size: 1.15rem;
+}
+
+.map-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+  background-color: var(--accent-orange-light);
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+}
+
+.map-frame {
+  height: 320px;
+  background-color: #E5E0D8;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: radial-gradient(#C8C0B5 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+
+.map-mockup {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 1.2rem 1.6rem;
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid var(--border-light);
+}
+
+.pin-pulse {
+  animation: pulsePin 2s infinite;
+}
+
+.map-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.map-details strong {
+  font-size: 1rem;
+  color: var(--primary-green-dark);
+}
+
+.map-details span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.map-footer {
+  padding: 1.25rem 1.5rem;
+  background-color: var(--bg-card);
+}
+
+@keyframes pulsePin {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-grid > *,
+  .contact-info-column,
+  .contact-map-column {
+    min-width: 0;
+  }
+
+  .contact-card > div:not(.contact-icon-box) {
+    min-width: 0;
+  }
+}
