@@ -76,3 +76,28 @@ class WebsiteSettings(models.Model):
 
     def __str__(self):
         return self.business_name
+
+
+class CallRequest(models.Model):
+    class Status(models.TextChoices):
+        PENDING = "pending", "Pending"
+        CONTACTED = "contacted", "Contacted"
+        COMPLETED = "completed", "Completed"
+
+    name = models.CharField(max_length=160)
+    phone_number = models.CharField(max_length=32)
+    message = models.TextField()
+    status = models.CharField(
+        max_length=16,
+        choices=Status.choices,
+        default=Status.PENDING,
+        db_index=True,
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-created_at", "-id")
+
+    def __str__(self):
+        return f"{self.name} ({self.phone_number}) - {self.get_status_display()}"

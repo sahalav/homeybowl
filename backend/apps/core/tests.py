@@ -9,7 +9,7 @@ from PIL import Image
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from apps.core.models import WebsiteSettings
+from apps.core.models import CallRequest, WebsiteSettings
 
 
 class HealthApiTests(APITestCase):
@@ -261,3 +261,109 @@ class WebsiteSettingsApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn("logo", response.data)
         self.assertFalse(WebsiteSettings.objects.exists())
+
+
+
+class CallRequestApiTests(APITestCase):
+    url = "/api/v1/call-requests/"
+
+    def setUp(self):
+        user_model = get_user_model()
+        self.admin = user_model.objects.create_user(
+            username="calls-admin",
+            password="Secure-test-password-2026!",
+            role="admin",
+            is_staff=True,
+        )
+        self.manager = user_model.objects.create_user(
+            username="calls-manager",
+            password="Secure-test-password-2026!",
+            role="manager",
+            is_staff=True,
+        )
+        self.operator = user_model.objects.create_user(
+            username="calls-operator",
+            password="Secure-test-password-2026!",
+            role="operator",
+            is_staff=True,
+        )
+
+    def test_customer_can_submit_valid_call_request(self):
+        response = self.client.post(
+            self.url,
+            {
+                "name": "  Amina Nair  ",
+                "phone_number": "+91 98765 43210",
+                "message": "Please call regarding catering for 20 guests.",
+                "status": "completed",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(response.data["name"], "Amina Nair")
+        self.assertEqual(response.data["phone_number"], "+91 98765 43210")
+        self.assertEqual(response.data["status"], CallRequest.Status.PENDING)
+        self.assertEqual(CallRequest.objects.count(), 1)
+
+    def test_empty_and_invalid_phone_submissions_are_rejected(self):
+        invalid_payloads = [
+            {"name": "   ", "phone_number": "9876543210", "message": "Hello"},
+            {"name": "Amina", "phone_number": "12345", "message": "Hello"},
+            {"name": "Amina", "phone_number": "98765abc10", "message": "Hello"},
+            {"name": "Amina", "phone_number": "9876543210", "message": "   "},
+        ]
+
+        for payload in invalid_payloads:
+            response = self.client.post(self.url, payload, format="json")
+            self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+        self.assertEqual(CallRequest.objects.count(), 0)
+
+    def test_admin_and_manager_can_view_search_update_and_delete(self):
+        first = CallRequest.objects.create(
+            name="Amina Nair",
+            phone_number="9876543210",
+            message="Catering inquiry",
+        )
+        second = CallRequest.objects.create(
+            name="Rohan Menon",
+            phone_number="9123456789",
+            message="Table reservation",
+            status=CallRequest.Status.CONTACTED,
+        )
+
+        self.assertEqual(
+            self.client.get(self.url).status_code,
+            status.HTTP_401_UNAUTHORIZED,
+        )
+        self.client.force_authenticate(self.operator)
+        self.assertEqual(
+            self.client.get(self.url).status_code,
+            status.HTTP_403_FORBIDDEN,
+        )
+
+        self.client.force_authenticate(self.manager)
+        list_response = self.client.get(self.url, {"search": "Amina"})
+        self.assertEqual(list_response.status_code, status.HTTP_200_OK)
+        self.assertEqual(list_response.data["count"], 1)
+        self.assertEqual(list_response.data["results"][0]["id"], first.pk)
+
+        status_response = self.client.get(self.url, {"status": "contacted"})
+        self.assertEqual(status_response.status_code, status.HTTP_200_OK)
+        self.assertEqual(status_response.data["count"], 1)
+        self.assertEqual(status_response.data["results"][0]["id"], second.pk)
+
+        patch_response = self.client.patch(
+            f"{self.url}{first.pk}/",
+            {"status": CallRequest.Status.COMPLETED},
+            format="json",
+        )
+        self.assertEqual(patch_response.status_code, status.HTTP_200_OK)
+        self.assertEqual(patch_response.data["status"], CallRequest.Status.COMPLETED)
+        self.assertEqual(patch_response.data["status_display"], "Completed")
+
+        self.client.force_authenticate(self.admin)
+        delete_response = self.client.delete(f"{self.url}{second.pk}/")
+        self.assertEqual(delete_response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertFalse(CallRequest.objects.filter(pk=second.pk).exists())

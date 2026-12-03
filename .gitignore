@@ -7,6 +7,8 @@
 .venv/
 __pycache__/
 *.py[cod]
+*.db
+*.sqlite
 *.sqlite3
 *.log
 .coverage
@@ -26,5 +28,6 @@ dist/
 
 # Database backups
 *.dump
+*.bak
 *.sql
 *.backup

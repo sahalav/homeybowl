@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "test": "node --test src/services/customerApi.test.js src/services/dashboardApi.test.js src/services/deliveryApi.test.js src/services/offersApi.test.js src/services/ordersApi.test.js src/services/reportsApi.test.js src/services/reviewsApi.test.js src/services/staffSession.test.js src/services/websiteSettingsApi.test.js",
+    "test": "node --test src/data/faqData.test.js src/services/callRequestsApi.test.js src/services/customerApi.test.js src/services/dashboardApi.test.js src/services/deliveryApi.test.js src/services/offersApi.test.js src/services/ordersApi.test.js src/services/reportsApi.test.js src/services/reviewsApi.test.js src/services/staffSession.test.js src/services/websiteSettingsApi.test.js",
     "preview": "vite preview"
   },
   "dependencies": {

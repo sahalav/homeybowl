@@ -3,7 +3,7 @@ import re
 from django.db import transaction
 from rest_framework import serializers
 
-from apps.core.models import WebsiteSettings
+from apps.core.models import CallRequest, WebsiteSettings
 
 
 class LimitedImageField(serializers.ImageField):
@@ -80,3 +80,72 @@ class WebsiteSettingsSerializer(serializers.ModelSerializer):
             )
         return instance
 
+
+
+class CallRequestCreateSerializer(serializers.ModelSerializer):
+    name = serializers.CharField(max_length=160, trim_whitespace=True)
+    phone_number = serializers.CharField(max_length=32, trim_whitespace=True)
+    message = serializers.CharField(max_length=2000, trim_whitespace=True)
+
+    class Meta:
+        model = CallRequest
+        fields = (
+            "id",
+            "name",
+            "phone_number",
+            "message",
+            "status",
+            "created_at",
+        )
+        read_only_fields = ("id", "status", "created_at")
+
+    def validate_name(self, value):
+        if not value:
+            raise serializers.ValidationError("Enter your name.")
+        return value
+
+    def validate_phone_number(self, value):
+        digits = "".join(character for character in value if character.isdigit())
+        if (
+            not value
+            or any(character not in "+()- 0123456789" for character in value)
+            or not (10 <= len(digits) <= 15)
+        ):
+            raise serializers.ValidationError(
+                "Enter a valid phone number containing 10 to 15 digits."
+            )
+        return value
+
+    def validate_message(self, value):
+        if not value:
+            raise serializers.ValidationError("Enter a short message.")
+        return value
+
+
+class CallRequestAdminSerializer(serializers.ModelSerializer):
+    status_display = serializers.CharField(
+        source="get_status_display",
+        read_only=True,
+    )
+
+    class Meta:
+        model = CallRequest
+        fields = (
+            "id",
+            "name",
+            "phone_number",
+            "message",
+            "status",
+            "status_display",
+            "created_at",
+            "updated_at",
+        )
+        read_only_fields = (
+            "id",
+            "name",
+            "phone_number",
+            "message",
+            "status_display",
+            "created_at",
+            "updated_at",
+        )

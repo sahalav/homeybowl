@@ -22,6 +22,8 @@ class Capability:
     GALLERY_VIEW = "gallery.view"
     GALLERY_MANAGE = "gallery.manage"
     REPORTS_VIEW = "reports.view"
+    CALL_REQUESTS_VIEW = "call_requests.view"
+    CALL_REQUESTS_MANAGE = "call_requests.manage"
     SETTINGS_MANAGE = "settings.manage"
     ADMIN_USERS_MANAGE = "admin_users.manage"
 
@@ -55,6 +57,8 @@ ROLE_CAPABILITIES = {
             Capability.GALLERY_VIEW,
             Capability.GALLERY_MANAGE,
             Capability.REPORTS_VIEW,
+            Capability.CALL_REQUESTS_VIEW,
+            Capability.CALL_REQUESTS_MANAGE,
         }
     ),
     AdminUser.Role.OPERATOR: frozenset(

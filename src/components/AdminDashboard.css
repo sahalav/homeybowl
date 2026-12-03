@@ -373,3 +373,158 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+.dashboard-calls-section {
+  margin-top: 2.25rem;
+}
+
+.dashboard-calls-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.dashboard-calls-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.dashboard-calls-search > svg {
+  position: absolute;
+  left: 0.85rem;
+  color: #78877d;
+  pointer-events: none;
+}
+
+.dashboard-calls-search input {
+  width: 100%;
+  padding: 0.62rem 2.2rem 0.62rem 2.35rem;
+  border: 1px solid #dfe5df;
+  border-radius: 10px;
+  background: white;
+  color: #23332a;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.dashboard-calls-clear {
+  position: absolute;
+  right: 0.55rem;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #66746b;
+}
+
+.dashboard-calls-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dashboard-filter-pill {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid #dfe5df;
+  border-radius: 999px;
+  background: white;
+  color: #46564b;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.dashboard-filter-pill.active {
+  border-color: #1b3b2b;
+  background: #1b3b2b;
+  color: white;
+}
+
+.dashboard-calls-notice {
+  margin: 0.75rem 0;
+  color: #28573b;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.dashboard-call-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #28573b;
+  font-weight: 600;
+}
+
+.dashboard-call-message {
+  white-space: normal !important;
+  min-width: 220px;
+  max-width: 340px;
+  line-height: 1.4;
+}
+
+.dashboard-call-status {
+  display: inline-block;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.dashboard-call-status.status-pending {
+  background: #fff4ec;
+  color: #c25b27;
+}
+
+.dashboard-call-status.status-contacted {
+  background: #edf4fa;
+  color: #2f6594;
+}
+
+.dashboard-call-status.status-completed {
+  background: #edf5ed;
+  color: #2f7a4b;
+}
+
+.dashboard-call-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dashboard-call-actions select {
+  padding: 0.4rem 0.55rem;
+  border: 1px solid #dfe5df;
+  border-radius: 8px;
+  background: white;
+  color: #23332a;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.dashboard-call-delete {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #f0d7d4;
+  border-radius: 8px;
+  background: #fff6f5;
+  color: #a52e24;
+}
+
+.dashboard-call-delete:disabled,
+.dashboard-call-actions select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

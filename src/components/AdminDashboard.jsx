@@ -19,6 +19,7 @@ import {
   saveStaffSession,
 } from '../services/staffSession';
 import { useWebsiteSettings } from '../context/WebsiteSettingsContext';
+import CallManagementSection from './CallManagementSection';
 import './AdminDashboard.css';
 
 const formatAmount = (value) => Number(value).toLocaleString('en-IN', {
@@ -163,6 +164,7 @@ const AdminDashboard = () => {
         <header className="dashboard-topbar">
           <a className="dashboard-brand" href="/">{settings.business_name} <span>Admin</span></a>
           <nav className="dashboard-nav" aria-label="Staff navigation">
+            <a href="#call-requests">Call Requests</a>
             <a href="/admin/customers">Customers</a>
             <a href="/admin/delivery">Delivery Areas</a>
             <a href="/admin/reviews">Reviews</a>
@@ -280,6 +282,8 @@ const AdminDashboard = () => {
                 <p className="dashboard-empty">No orders yet.</p>
               )}
             </section>
+
+            <CallManagementSection access={staff.access} reloadSignal={reloadCount} />
           </>
         )}
       </div>

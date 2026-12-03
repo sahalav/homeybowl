@@ -12,6 +12,8 @@ import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Cart from './components/Cart';
+import FaqChatbot from './components/FaqChatbot';
+import FloatingContact from './components/FloatingContact';
 import MyOrders from './components/MyOrders';
 import CustomerManagement from './components/CustomerManagement';
 import AdminDashboard from './components/AdminDashboard';
@@ -150,6 +152,12 @@ const AppContent = () => {
 
       {/* Cart Slide-out Drawer */}
       <Cart />
+
+      {/* Floating FAQ Chatbot */}
+      <FaqChatbot />
+
+      {/* Floating Contact Button */}
+      <FloatingContact />
 
       {/* Add-to-cart Toast Notification */}
       <Toast />

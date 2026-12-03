@@ -1,10 +1,33 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRight, Star, HeartHandshake, Sparkles, ShoppingCart } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import './Hero.css';
 
+const HERO_VIDEO_PATH = '/videos/homey-bowl-hero.mp4';
+const HERO_POSTER =
+  'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80';
+const HERO_IMAGE_ALT = 'Authentic Malabar Porotta and Chicken Curry Feast';
+
 const Hero = () => {
   const { openCart } = useCart();
+  const [hasHeroVideo, setHasHeroVideo] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch(HERO_VIDEO_PATH, { method: 'HEAD', signal: controller.signal })
+      .then((response) => {
+        const contentType = response.headers.get('content-type') || '';
+        if (response.ok && contentType.toLowerCase().startsWith('video/mp4')) {
+          setHasHeroVideo(true);
+        }
+      })
+      .catch((error) => {
+        if (error.name !== 'AbortError') setHasHeroVideo(false);
+      });
+
+    return () => controller.abort();
+  }, []);
 
   return (
     <section id="home" className="hero-section">
@@ -60,11 +83,28 @@ const Hero = () => {
         {/* Right Hero Image Card */}
         <div className="hero-visual">
           <div className="hero-image-frame">
-            <img 
-              src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80" 
-              alt="Authentic Malabar Porotta and Chicken Curry Feast" 
-              className="hero-main-img"
-            />
+            {hasHeroVideo ? (
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster={HERO_POSTER}
+                className="hero-main-img"
+                aria-label={HERO_IMAGE_ALT}
+                onError={() => setHasHeroVideo(false)}
+              >
+                <source src={HERO_VIDEO_PATH} type="video/mp4" />
+                <img
+                  src={HERO_POSTER}
+                  alt={HERO_IMAGE_ALT}
+                  className="hero-main-img"
+                />
+              </video>
+            ) : (
+              <img src={HERO_POSTER} alt={HERO_IMAGE_ALT} className="hero-main-img" />
+            )}
 
             {/* Floating Badge 1 */}
             <div className="floating-card top-left">
